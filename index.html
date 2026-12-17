@@ -36,7 +36,9 @@ header p{max-width:56ch;margin:0}
 .stat strong{display:block;font-size:44px;line-height:1;font-weight:800}
 .stat span{font-size:15px}
 .stat:nth-child(1) strong{color:var(--amber)}
-@media(max-width:760px){header .w{grid-template-columns:1fr;padding-block:44px}}
+.id{display:flex;align-items:center;gap:24px}
+.av{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;flex:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:760px){header .w{grid-template-columns:1fr;padding-block:44px}.id{flex-direction:column;align-items:flex-start;gap:16px}.av{width:120px;height:120px}}
 section{padding:64px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(30px,4vw,40px);line-height:1.1;margin:0 0 28px;font-weight:800;display:flex;align-items:center;gap:12px}
 h2::before{content:"";width:18px;height:18px;border-radius:50%;border:5px solid var(--c,var(--blue));flex:none}
@@ -102,9 +104,10 @@ footer{padding:24px 0;color:var(--mut);font-size:14px}
 <button class="lang" id="lang" type="button">VI</button></div></nav>
 
 <header><div class="w"><div>
+<div class="id"><img class="av" src="avatar.jpg" alt="Lại Hoàng Tuấn"><div>
 <div class="role">Service Team Leader PI/T&amp;L</div>
 <h1>Lại Hoàng Tuấn</h1>
-<p class="nick">Nick Lại</p>
+<p class="nick">Nick Lại</p></div></div>
 <p data-i="tag"></p></div>
 <div class="stats">
 <div class="stat"><strong id="yrs"></strong><span data-i="s1"></span></div>
