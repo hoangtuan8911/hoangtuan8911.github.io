@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,7 +24,7 @@ nav b{font-weight:800;margin-inline-end:auto}
 .links a:hover{color:var(--blue)}
 button.lang{font:600 15px Figtree,sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:22px;padding:0 14px;min-height:40px;cursor:pointer;flex:none}
 button.lang:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media(max-width:760px){.links{display:none}}
+@media(max-width:760px){nav .w{flex-wrap:wrap;height:auto;padding-block:10px;row-gap:8px}.links{order:3;width:100%;padding-bottom:4px}}
 header{background:var(--blue);color:#fff;position:relative;overflow:hidden}
 header .w{padding-block:64px 72px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
 header h1{font-size:clamp(38px,6vw,56px);line-height:1.05;margin:0 0 8px;font-weight:800}
@@ -67,7 +67,7 @@ footer{padding:24px 0;color:var(--mut);font-size:14px}
 <body>
 <nav><div class="w"><b>Nick Lại</b>
 <div class="links"><a href="#about" data-i="n1"></a><a href="#skills" data-i="n2"></a><a href="#exp" data-i="n3"></a><a href="#certs" data-i="n4"></a><a href="#projects" data-i="n5"></a><a href="#contact" data-i="n6"></a></div>
-<button class="lang" id="lang" type="button">EN</button></div></nav>
+<button class="lang" id="lang" type="button">VI</button></div></nav>
 
 <header><div class="w"><div>
 <div class="role">Service Team Leader PI/T&amp;L</div>
@@ -134,8 +134,8 @@ jobs:[
 certs:[{b:"Metal Detector – Advance Level",s:"Mettler Toledo Asia Pacific Training Center, 2017",c:"--red"},{b:"Checkweigher – Advance Level",s:"Mettler Toledo Asia Pacific Training Center, 2017 & 2019",c:"--blue"},{b:"X-ray – Basic Level",s:"Mettler Toledo Vietnam, 2019",c:"--green"}]}};
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const $=id=>document.getElementById(id);
-let L="vi";
-try{L=localStorage.getItem("lang")||"vi"}catch(e){}
+let L="en";
+try{L=localStorage.getItem("lang")||"en"}catch(e){}
 function render(){
 const d=T[L];document.documentElement.lang=L;
 document.querySelectorAll("[data-i]").forEach(e=>e.textContent=d[e.dataset.i]);
