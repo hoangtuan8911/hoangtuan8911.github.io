@@ -57,12 +57,27 @@ h3{margin:0 0 12px;font-size:19px}
 .cert{background:var(--card);border-radius:12px;padding:20px;border-top:6px solid var(--c)}
 .cert b{display:block;font-size:19px}
 .cert span{color:var(--mut);font-size:15px}
-.post{background:var(--card);border-radius:12px;padding:20px;margin-bottom:28px;border-top:6px solid var(--c)}
+.post{background:var(--card);border-radius:14px;padding:24px;margin-bottom:32px;border-top:6px solid var(--c);box-shadow:0 2px 14px rgba(0,0,0,.08)}
 .post .when{font-weight:800;color:var(--c);font-size:15px}
-.post h3{font-size:22px;margin:2px 0 14px}
-.media{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:14px}
-.media>*{flex:none;height:min(60vh,420px);max-width:90%;border-radius:8px;scroll-snap-align:start;background:#000}
-.post p{margin:0 0 10px}
+.post h3{font-size:22px;line-height:1.3;margin:4px 0 18px}
+.post p{margin:0 0 14px;line-height:1.75;max-width:70ch}
+.gal{display:grid;gap:4px;max-width:760px;border-radius:10px;overflow:hidden;margin-bottom:20px}
+.gal .row{display:grid;gap:4px;grid-template-columns:repeat(var(--n),1fr)}
+.gal button{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in;aspect-ratio:16/9}
+.gal .row button{aspect-ratio:var(--a)}
+.gal button:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal .play::after{content:"\25B6";position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;display:grid;place-items:center}
+.gal .more::before{content:attr(data-more);position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.55);color:#fff;font:800 30px Figtree,sans-serif;display:grid;place-items:center}
+#vw{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.94);display:grid;place-items:center}
+#vw[hidden]{display:none}
+#vw img,#vw video{display:block;max-width:100vw;max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px)}
+#vw button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:400 30px/1 Figtree,sans-serif;cursor:pointer}
+#vw button:focus-visible{outline:3px solid var(--amber)}
+#vw .x{top:12px;right:12px}
+#vw .pv{left:12px;top:50%;translate:0 -50%}
+#vw .nx{right:12px;top:50%;translate:0 -50%}
+#vw .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-weight:600}
 .contact{background:var(--ink);color:var(--bg)}
 .contact h2{color:var(--bg)}
 .mail{font-size:clamp(20px,4vw,30px);font-weight:800;color:var(--amber);word-break:break-all}
@@ -70,9 +85,10 @@ body:not([data-tab=home]) header,body:not([data-tab=home]) section:not(.on){disp
 body[data-tab=home] #posts,body:not([data-tab=home]) #psum{display:none}
 .links a.on{color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.sum a{display:block;background:var(--card);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none;border-top:6px solid var(--c)}
-.sum img{display:block;width:100%;height:180px;object-fit:cover}
-.sum div{padding:14px 16px}
+.sum a{display:block;background:var(--card);border-radius:14px;overflow:hidden;color:var(--ink);text-decoration:none;border-top:6px solid var(--c);box-shadow:0 2px 14px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
+.sum a:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.sum img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sum div{padding:16px 18px 18px}
 .sum .when{font-weight:800;color:var(--c);font-size:14px}
 .sum b{display:block;font-size:18px;line-height:1.3;margin:2px 0 6px}
 .sum p{margin:0 0 8px;color:var(--mut);font-size:15px}
@@ -115,10 +131,12 @@ footer{padding:24px 0;color:var(--mut);font-size:14px}
 
 <footer><div class="w">© 2026 Lại Hoàng Tuấn</div></footer>
 
+<div id="vw" hidden><button class="x" type="button">×</button><button class="pv" type="button">‹</button><button class="nx" type="button">›</button><div class="st"></div><div class="ct"></div></div>
+
 <script>
 {
 const T={
-vi:{n0:"Trang chủ",more:"Xem thêm →",n1:"Giới thiệu",n2:"Kỹ năng",n3:"Kinh nghiệm",n4:"Chứng chỉ",n5:"Dự án",n6:"Liên hệ",
+vi:{n0:"Trang chủ",more:"Xem thêm →",vw:"Xem lớn",cl:"Đóng",pv:"Trước",nx:"Sau",n1:"Giới thiệu",n2:"Kỹ năng",n3:"Kinh nghiệm",n4:"Chứng chỉ",n5:"Dự án",n6:"Liên hệ",
 tag:"11 năm trong ngành dịch vụ kỹ thuật thiết bị kiểm tra sản phẩm: máy dò kim loại, cân kiểm tra và máy X-ray.",
 s1:"năm kinh nghiệm",s2:"vị trí công việc",s3:"chứng chỉ chuyên môn",s4:"dòng máy: MD, CW, X-ray",
 about:"Tôi là Service Team Leader, đi lên từ vị trí Kỹ sư dịch vụ và Điều phối dịch vụ. Từ tháng 1/2025, tôi dẫn dắt một đội kỹ thuật viên, tập trung vào hiệu suất công việc và sự hài lòng của khách hàng. Tôi đã thực hiện nhiều dự án lớn và góp phần mang về các hợp đồng quan trọng. Mục tiêu của tôi là xây dựng một đội kỹ sư dịch vụ đạt chuẩn quốc tế: nâng cao chất lượng dịch vụ, tuân thủ quy định, giữ quan hệ tốt với khách hàng và phối hợp nhịp nhàng giữa các phòng ban.",
@@ -134,7 +152,7 @@ jobs:[
 {when:"06/2017 – 03/2019",t:"Service Engineer",co:"Mettler Toledo",c:"--amber",li:["Lắp đặt, bảo trì, sửa chữa máy dò kim loại, cân kiểm tra, máy X-ray và hệ thống TNL (Track & Trace cho logistics)","Phát triển phần cơ khí, hỗ trợ đội bán hàng","Đào tạo kỹ sư mới, hỗ trợ khách hàng về kỹ thuật và giải pháp"],hl:"Lắp đặt nhiều dự án lớn cho khách hàng toàn cầu: Lazada, P&G, Nestlé, Olam, UPS, Mondelez."},
 {when:"01/2014 – 06/2017",t:"Service Engineer",co:"Creation Service and Technology Co., Ltd",c:"--green",li:["Lắp đặt, bảo trì, sửa chữa máy in, máy dò kim loại và máy chiết rót","Thiết kế kết cấu cơ khí theo yêu cầu khách hàng","Hỗ trợ đội bán hàng giai đoạn tiền bán hàng"],hl:"Thiết kế mạch PCB truyền dữ liệu giữa 3 thiết bị và mạch tắt máy in kiểu UPS. Góp phần thắng dự án chống hàng giả cho ngành thép."}],
 certs:[{b:"Metal Detector – Advance Level",s:"Mettler Toledo Asia Pacific Training Center, 2017",c:"--red"},{b:"Checkweigher – Advance Level",s:"Mettler Toledo Asia Pacific Training Center, 2017 & 2019",c:"--blue"},{b:"X-ray – Basic Level",s:"Mettler Toledo Việt Nam, 2019",c:"--green"}]},
-en:{n0:"Home",more:"See more →",n1:"About",n2:"Skills",n3:"Experience",n4:"Certifications",n5:"Projects",n6:"Contact",
+en:{n0:"Home",more:"See more →",vw:"View larger",cl:"Close",pv:"Previous",nx:"Next",n1:"About",n2:"Skills",n3:"Experience",n4:"Certifications",n5:"Projects",n6:"Contact",
 tag:"11 years in technical service for product inspection equipment: metal detectors, checkweighers and X-ray systems.",
 s1:"years of experience",s2:"roles held",s3:"professional certificates",s4:"product lines: MD, CW, X-ray",
 about:"I am a dedicated Service Team Leader who progressed through roles such as Service Engineer and Scheduler and Dispatcher. Since January 2025, I have been leading a team of skilled technicians, driving strong performance and customer satisfaction. My career is marked by delivering high-impact projects and securing major contracts. I am committed to building a world-class Service Engineer team aligned with global standards, focusing on service quality, regulatory compliance, strong customer relationships and seamless collaboration across departments.",
@@ -150,10 +168,11 @@ jobs:[
 {when:"Jun 2017 – Mar 2019",t:"Service Engineer",co:"Mettler Toledo",c:"--amber",li:["Install, maintain and repair metal detectors, checkweighers, X-ray machines and TNL systems (Track & Trace for logistics)","Develop mechanical solutions and support sales","Train new engineers and support customers on technical solutions"],hl:"Installed many large projects for global customers: Lazada, P&G, Nestlé, Olam, UPS, Mondelez."},
 {when:"Jan 2014 – Jun 2017",t:"Service Engineer",co:"Creation Service and Technology Co., Ltd",c:"--green",li:["Install, maintain and repair printers, metal detectors and filling machines","Design mechanical structures for customer requirements","Support pre-sales"],hl:"Designed a PCB to transfer data between 3 devices and a UPS-style printer shutdown PCB. Helped win an anti-counterfeiting project for the steel industry."}],
 certs:[{b:"Metal Detector – Advance Level",s:"Mettler Toledo Asia Pacific Training Center, 2017",c:"--red"},{b:"Checkweigher – Advance Level",s:"Mettler Toledo Asia Pacific Training Center, 2017 & 2019",c:"--blue"},{b:"X-ray – Basic Level",s:"Mettler Toledo Vietnam, 2019",c:"--green"}]}};
-const P=[{d:"x35-eto",c:"--red",m:["1.jpeg","2.jpeg","video.mp4"]},{d:"dhl-tld870",c:"--blue",m:["1.jpeg","2.jpeg","3.jpeg","4.jpeg"]}];
+const P=[{d:"x35-eto",c:"--red",m:["2.jpeg","1.jpeg","video.mp4"]},{d:"dhl-tld870",c:"--blue",m:["1.jpeg","2.jpeg","3.jpeg","4.jpeg"]}];
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const $=id=>document.getElementById(id);
-let L="en";
+let L="en",V=0,K=0,x0=0;
+const vw=$("vw"),st=vw.querySelector(".st");
 try{L=localStorage.getItem("lang")||"en"}catch(e){}
 function render(){
 const d=T[L];document.documentElement.lang=L;
@@ -162,8 +181,11 @@ $("skills1").innerHTML=d.skills.map(s=>`<span>${esc(s)}</span>`).join("");
 $("langs").innerHTML=d.langs.map(s=>`<span>${esc(s)}</span>`).join("");
 $("jobs").innerHTML=d.jobs.map(j=>`<div class="job" style="--c:var(${j.c})"><div class="when">${esc(j.when)}</div><h3>${esc(j.t)}</h3><div class="co">${esc(j.co)}</div><ul>${j.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${j.hl?`<div class="hl">${esc(j.hl)}</div>`:""}</div>`).join("");
 $("certlist").innerHTML=d.certs.map(c=>`<div class="cert" style="--c:var(${c.c})"><b>${esc(c.b)}</b><span>${esc(c.s)}</span></div>`).join("");
-$("posts").innerHTML=d.posts.map((x,i)=>`<article class="post" style="--c:var(${P[i].c})"><div class="when">${esc(x.when)}</div><h3>${esc(x.t)}</h3><div class="media">${P[i].m.map(f=>f.endsWith(".mp4")?`<video src="projects/${P[i].d}/${f}" poster="projects/${P[i].d}/poster.jpg" controls preload="none" playsinline></video>`:`<img src="projects/${P[i].d}/${f}" alt="" loading="lazy">`).join("")}</div>${x.p.map(t=>`<p>${esc(t)}</p>`).join("")}</article>`).join("");
-$("psum").innerHTML=d.posts.map((x,i)=>`<a href="#projects" style="--c:var(${P[i].c})"><img src="projects/${P[i].d}/1.jpeg" alt="" loading="lazy"><div><div class="when">${esc(x.when)}</div><b>${esc(x.t)}</b><p>${esc(x.p[0].split(". ")[0])}.</p><span>${esc(d.more)}</span></div></a>`).join("");
+const tile=(i,k,f,more)=>{const v=f.endsWith(".mp4");return `<button type="button" data-p="${i}" data-k="${k}" class="${v?"play":""}${more?" more":""}"${more?` data-more="+${more}"`:""} aria-label="${esc(d.vw)}"><img src="projects/${P[i].d}/${v?"poster.jpg":f}" alt="" loading="lazy"></button>`};
+const gal=i=>{const m=P[i].m,r=m.slice(1),s=r.slice(0,3);return `<div class="gal">${tile(i,0,m[0])}${s.length?`<div class="row" style="--n:${s.length};--a:${s.length>2?"1":"4/3"}">${s.map((f,j)=>tile(i,j+1,f,j===2&&r.length>3?r.length-3:0)).join("")}</div>`:""}</div>`};
+$("posts").innerHTML=d.posts.map((x,i)=>`<article class="post" style="--c:var(${P[i].c})"><div class="when">${esc(x.when)}</div><h3>${esc(x.t)}</h3>${gal(i)}${x.p.map(t=>`<p>${esc(t)}</p>`).join("")}</article>`).join("");
+["x","pv","nx"].forEach(c=>vw.querySelector("."+c).setAttribute("aria-label",d[c==="x"?"cl":c]));
+$("psum").innerHTML=d.posts.map((x,i)=>`<a href="#projects" style="--c:var(${P[i].c})"><img src="projects/${P[i].d}/${P[i].m[0]}" alt="" loading="lazy"><div><div class="when">${esc(x.when)}</div><b>${esc(x.t)}</b><p>${esc(x.p[0].split(". ")[0])}.</p><span>${esc(d.more)}</span></div></a>`).join("");
 $("lang").textContent=L==="vi"?"EN":"VI";
 }
 $("lang").addEventListener("click",()=>{L=L==="vi"?"en":"vi";try{localStorage.setItem("lang",L)}catch(e){}render()});
@@ -174,6 +196,16 @@ document.querySelectorAll("section").forEach(e=>e.classList.toggle("on",t==="hom
 document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+t));
 scrollTo(0,0)}
 addEventListener("hashchange",go);go();
+function show(){const p=P[V],f=p.m[K],u=`projects/${p.d}/${f}`;
+st.innerHTML=f.endsWith(".mp4")?`<video src="${u}" poster="projects/${p.d}/poster.jpg" controls autoplay playsinline></video>`:`<img src="${u}" alt="">`;
+vw.querySelector(".ct").textContent=`${K+1} / ${p.m.length}`}
+const step=n=>{K=(K+n+P[V].m.length)%P[V].m.length;show()};
+function shut(){vw.hidden=true;st.innerHTML="";document.body.style.overflow=""}
+$("posts").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;V=+b.dataset.p;K=+b.dataset.k;show();vw.hidden=false;document.body.style.overflow="hidden";vw.querySelector(".x").focus()});
+vw.querySelector(".x").onclick=shut;vw.querySelector(".pv").onclick=()=>step(-1);vw.querySelector(".nx").onclick=()=>step(1);
+addEventListener("keydown",e=>{if(vw.hidden)return;if(e.key==="Escape")shut();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+vw.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+vw.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)step(dx<0?1:-1)});
 }
 </script>
 </body>
