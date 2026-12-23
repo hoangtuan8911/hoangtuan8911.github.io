@@ -162,7 +162,7 @@ button{font-family:inherit}
 }
 
 /* Profile Hero Card (LinkedIn-inspired) */
-.hero-wrap{padding:24px 0 18px}
+.hero-wrap{padding:0 0 18px}
 .profile-card{
   background:var(--surface);
   border:1px solid var(--line);
@@ -660,6 +660,33 @@ h1{
   .contact-band{grid-template-columns:1fr;padding:24px}
 }
 
+/* Tabs: only the active tab's panel is shown */
+.tab{display:none;padding:24px 0 40px}
+body[data-tab="home"] .tab[data-tab="home"],
+body[data-tab="projects"] .tab[data-tab="projects"],
+body[data-tab="experience"] .tab[data-tab="experience"],
+body[data-tab="skills"] .tab[data-tab="skills"],
+body[data-tab="contact"] .tab[data-tab="contact"]{display:block}
+.tab[data-tab="home"]{padding-bottom:0}
+.tab .contact-band{margin-bottom:0}
+.side-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+.more-link{font-size:13.5px;font-weight:600;white-space:nowrap}
+.sum-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sum-post{display:block;border-radius:14px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);transition:border-color .2s,transform .2s}
+.sum-post:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-2px)}
+.sum-post img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 25%}
+.sum-post div{padding:10px 12px 12px}
+.sum-post time{display:block;font:600 12px/1.3 var(--font-num);color:var(--mut)}
+.sum-post b{display:block;font-size:14px;line-height:1.35;margin-top:4px}
+@media(max-width:640px){.sum-posts{grid-template-columns:1fr}}
+.sum-job{display:flex;justify-content:space-between;align-items:baseline;gap:2px 12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum-job:first-child{padding-top:0}
+.sum-job:last-child{border-bottom:0;padding-bottom:0}
+.sum-job b{font-size:14.5px}
+.sum-job span{display:block;color:var(--mut);font-size:13px}
+.sum-job em{font:600 12.5px/1.3 var(--font-num);color:var(--accent);font-style:normal;white-space:nowrap}
+.sum-foot{display:block;margin-top:14px}
+
 footer{
   padding:8px 0 36px;text-align:center;
   color:var(--mut);font-size:13px;
@@ -730,6 +757,8 @@ footer{
   .post-copy p.extra{display:block!important}
   .cover{height:110px}
   .rev{opacity:1!important;transform:none!important}
+  .tab{display:block!important;padding:0 0 14px}
+  .sum{display:none!important}
 }
 </style>
 </head>
@@ -737,12 +766,12 @@ footer{
 
 <nav class="topbar" aria-label="Primary">
   <div class="w">
-    <a class="brand" href="#top">
+    <a class="brand" href="#home">
       <span class="brand-mark" aria-hidden="true">NL</span>
       <span>Nick Lại</span>
     </a>
     <div class="navlinks" id="navlinks">
-      <a href="#about" data-i="n_about"></a>
+      <a href="#home" data-i="n_about"></a>
       <a href="#projects" data-i="n_projects"></a>
       <a href="#experience" data-i="n_exp"></a>
       <a href="#skills" data-i="n_skills"></a>
@@ -759,6 +788,7 @@ footer{
 </nav>
 
 <main id="top" class="w">
+ <div class="tab" data-tab="home">
   <!-- Hero Profile Card -->
   <section class="hero-wrap">
     <div class="profile-card">
@@ -838,7 +868,7 @@ footer{
   <div class="layout">
     <div class="main-col">
       <!-- About -->
-      <section class="card rev" id="about">
+      <section class="card rev">
         <span class="section-eyebrow" data-i="ey_about"></span>
         <div class="card-head">
           <h2 data-i="n_about"></h2>
@@ -847,43 +877,29 @@ footer{
         <ul class="about-points" id="about-points"></ul>
       </section>
 
-      <!-- Projects & Life Feed -->
-      <section class="card rev" id="projects">
-        <span class="section-eyebrow" data-i="ey_feed"></span>
+      <!-- Summaries of the other tabs -->
+      <section class="card rev sum">
         <div class="card-head">
           <h2 data-i="n_projects"></h2>
-          <span class="sub" id="feed-count"></span>
+          <a class="more-link" href="#projects" data-i="v_all"></a>
         </div>
-        <div class="filters" id="filters" role="tablist"></div>
-        <div class="feed" id="feed"></div>
+        <div class="sum-posts" id="sum-posts"></div>
       </section>
 
-      <!-- Experience Timeline -->
-      <section class="card rev" id="experience">
-        <span class="section-eyebrow" data-i="ey_exp"></span>
+      <section class="card rev sum">
         <div class="card-head">
           <h2 data-i="n_exp"></h2>
-          <span class="sub">2014 – Present</span>
+          <a class="more-link" href="#experience" data-i="v_more"></a>
         </div>
-        <div class="tl" id="jobs"></div>
+        <div id="sum-jobs"></div>
       </section>
     </div>
 
-    <!-- Sticky Right Sidebar -->
     <aside class="side-col">
-      <section class="side-card rev" id="skills">
+      <section class="side-card rev sum">
         <h2><span data-i="n_skills" style="font-family:var(--font-body);font-size:15.5px;color:var(--ink)"></span><span>PI / T&amp;L</span></h2>
-        <div id="skill-groups"></div>
-      </section>
-
-      <section class="side-card rev" id="certs">
-        <h2><span data-i="n_certs" style="font-family:var(--font-body);font-size:15.5px;color:var(--ink)"></span><span>7</span></h2>
-        <div id="certlist"></div>
-      </section>
-
-      <section class="side-card rev">
-        <h2><span data-i="n_langs" style="font-family:var(--font-body);font-size:15.5px;color:var(--ink)"></span><span>2</span></h2>
-        <div id="langlist"></div>
+        <div id="sum-skills"></div>
+        <a class="more-link sum-foot" href="#skills" id="sum-skills-link"></a>
       </section>
 
       <section class="side-card rev">
@@ -905,9 +921,55 @@ footer{
       </section>
     </aside>
   </div>
+ </div>
 
+ <div class="tab" data-tab="projects">
+      <!-- Projects & Life Feed -->
+      <section class="card rev">
+        <span class="section-eyebrow" data-i="ey_feed"></span>
+        <div class="card-head">
+          <h2 data-i="n_projects"></h2>
+          <span class="sub" id="feed-count"></span>
+        </div>
+        <div class="filters" id="filters" role="tablist"></div>
+        <div class="feed" id="feed"></div>
+      </section>
+ </div>
+
+ <div class="tab" data-tab="experience">
+      <!-- Experience Timeline -->
+      <section class="card rev">
+        <span class="section-eyebrow" data-i="ey_exp"></span>
+        <div class="card-head">
+          <h2 data-i="n_exp"></h2>
+          <span class="sub">2014 – Present</span>
+        </div>
+        <div class="tl" id="jobs"></div>
+      </section>
+ </div>
+
+ <div class="tab" data-tab="skills">
+    <div class="side-grid">
+      <section class="side-card rev">
+        <h2><span data-i="n_skills" style="font-family:var(--font-body);font-size:15.5px;color:var(--ink)"></span><span>PI / T&amp;L</span></h2>
+        <div id="skill-groups"></div>
+      </section>
+
+      <section class="side-card rev">
+        <h2><span data-i="n_certs" style="font-family:var(--font-body);font-size:15.5px;color:var(--ink)"></span><span>7</span></h2>
+        <div id="certlist"></div>
+      </section>
+
+      <section class="side-card rev">
+        <h2><span data-i="n_langs" style="font-family:var(--font-body);font-size:15.5px;color:var(--ink)"></span><span>2</span></h2>
+        <div id="langlist"></div>
+      </section>
+    </div>
+ </div>
+
+ <div class="tab" data-tab="contact">
   <!-- Closing Contact Band -->
-  <section class="contact-band rev" id="contact">
+  <section class="contact-band rev">
     <div>
       <span class="section-eyebrow" style="color:#60a5fa" data-i="ey_contact"></span>
       <h2 data-i="ct_title"></h2>
@@ -922,6 +984,7 @@ footer{
       </a>
     </div>
   </section>
+ </div>
 </main>
 
 <footer>
@@ -948,6 +1011,7 @@ const T = {
     cover_badge:"PI / T&L FIELD SERVICE", cover_cap:"Nghiệm thu máy X-ray X37 · Bia Dung Quất",
     loc:"Việt Nam", scope:"Product Inspection (MD · CW · X-ray) & Track & Trace (T&L)",
     cta_email:"Gửi email", cta_copy:"Sao chép email", cta_cv:"In / Lưu PDF",
+    v_all:"Xem tất cả →", v_more:"Xem chi tiết →",
     copied_email:"Đã sao chép email: hoangtuan.dtd@gmail.com",
     copied_link:"Đã sao chép liên kết bài viết",
     clients_lbl:"Khách hàng đã triển khai",
@@ -1015,6 +1079,7 @@ const T = {
     cover_badge:"PI / T&L FIELD SERVICE", cover_cap:"X37 X-ray commissioning · Dung Quat Brewery",
     loc:"Vietnam", scope:"Product Inspection (MD · CW · X-ray) & Track & Trace (T&L)",
     cta_email:"Email me", cta_copy:"Copy email", cta_cv:"Print / PDF CV",
+    v_all:"View all →", v_more:"View details →",
     copied_email:"Copied email: hoangtuan.dtd@gmail.com",
     copied_link:"Copied direct link to post",
     clients_lbl:"Selected Enterprise Sites",
@@ -1301,6 +1366,18 @@ function render(){
     `<div class="cert-item"><div class="cert-icon">${CERT_SVG}</div><div><b>${esc(c.b)}</b><span>${esc(c.s)}</span><div class="cert-tags">${c.tags.map(t=>`<em class="${t.adv?"adv":""}">${esc(t.t)}</em>`).join("")}</div></div></div>`
   ).join("");
 
+  // Home summaries of the other tabs
+  $("sum-posts").innerHTML = POSTS.slice(0,3).map(p =>
+    `<a class="sum-post" href="#post-${p.id}"><img src="${p.d}/${p.m[0]}" alt="" loading="lazy"><div><time>${esc(p[L].when)}</time><b>${esc(p[L].t)}</b></div></a>`
+  ).join("");
+  $("sum-jobs").innerHTML = d.jobs.map(j =>
+    `<div class="sum-job"><div><b>${esc(j.t)}</b><span>${esc(j.co)}</span></div><em>${esc(j.when)}</em></div>`
+  ).join("");
+  $("sum-skills").innerHTML = d.skill_groups.map(g =>
+    `<div class="skill-group"><h3>${esc(g.h)}</h3><div class="chips">${g.items.slice(0,4).map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`
+  ).join("");
+  $("sum-skills-link").textContent = `${d.n_certs} & ${d.n_langs} →`;
+
   $("langlist").innerHTML = d.langs.map(x =>
     `<div class="lang-row"><strong>${esc(x.n)}</strong><span>${esc(x.l)}</span></div>`
   ).join("");
@@ -1422,41 +1499,27 @@ vw.addEventListener("touchend", e => {
   if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
 });
 
-// Deep-link handling for #post-<id>
-function handleHash(){
+// Tabs: the hash picks one tab; only a menu/link click changes it
+const TABS = ["home","projects","experience","skills","contact"];
+const navLinks = [...document.querySelectorAll(".navlinks a")];
+function showTab(){
   const h = location.hash.slice(1);
-  if (h.startsWith("post-")) {
-    const id = h.slice(5);
-    const found = POSTS.find(p => p.id === id);
-    if (found) {
-      filter = "all";
-      expanded.add(id);
-      renderFeed();
-      const el = $("post-" + id);
-      if (el) {
-        el.closest(".rev")?.classList.add("in");
-        setTimeout(() => {
-          el.scrollIntoView({behavior:"smooth", block:"start"});
-          el.classList.add("target-pulse");
-          setTimeout(() => el.classList.remove("target-pulse"), 1800);
-        }, 120);
-      }
-    }
-  }
+  const post = h.startsWith("post-") ? POSTS.find(p => p.id === h.slice(5)) : null;
+  const tab = post ? "projects" : (TABS.includes(h) ? h : "home");
+  document.body.dataset.tab = tab;
+  navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + tab));
+  if (!post) { scrollTo({top:0, behavior:"instant"}); return; }
+  filter = "all";
+  expanded.add(post.id);
+  renderFeed();
+  const el = $("post-" + post.id);
+  el.closest(".rev")?.classList.add("in");
+  setTimeout(() => {
+    el.scrollIntoView({behavior:"smooth", block:"start"});
+    el.classList.add("target-pulse");
+    setTimeout(() => el.classList.remove("target-pulse"), 1800);
+  }, 120);
 }
-
-// Scroll spy + Reveal animations
-const spyLinks = [...document.querySelectorAll(".navlinks a")];
-const spyTargets = spyLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-const spyObs = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      const id = en.target.id;
-      spyLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
-    }
-  });
-}, {rootMargin:"-35% 0px -55% 0px"});
-spyTargets.forEach(el => spyObs.observe(el));
 
 const revObs = new IntersectionObserver(entries => {
   entries.forEach(en => {
@@ -1469,8 +1532,8 @@ const revObs = new IntersectionObserver(entries => {
 document.querySelectorAll(".rev").forEach(el => revObs.observe(el));
 
 render();
-handleHash();
-addEventListener("hashchange", handleHash);
+showTab();
+addEventListener("hashchange", showTab);
 }
 </script>
 </body>
