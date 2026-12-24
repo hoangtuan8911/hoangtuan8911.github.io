@@ -813,10 +813,10 @@ footer{
             </button>
             <a class="btn" href="https://zalo.me/0984916910" target="_blank" rel="noopener">Zalo</a>
             <a class="btn" href="https://wa.me/84984916910" target="_blank" rel="noopener">WhatsApp</a>
-            <button class="btn" id="btn-print" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <a class="btn" id="btn-print" href="cv/Nick_Lai_CV_EN.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
               <span data-i="cta_cv"></span>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -1010,7 +1010,7 @@ const T = {
     ey_about:"Tóm tắt hồ sơ", ey_feed:"Hoạt động nổi bật", ey_exp:"Hành trình nghề nghiệp", ey_contact:"Kết nối trực tiếp",
     cover_badge:"PI / T&L FIELD SERVICE", cover_cap:"Nghiệm thu máy X-ray X37 · Bia Dung Quất",
     loc:"Việt Nam", scope:"Product Inspection (MD · CW · X-ray) & Track & Trace (T&L)",
-    cta_email:"Gửi email", cta_copy:"Sao chép email", cta_cv:"In / Lưu PDF",
+    cta_email:"Gửi email", cta_copy:"Sao chép email", cta_cv:"CV của tôi",
     v_all:"Xem tất cả →", v_more:"Xem chi tiết →",
     copied_email:"Đã sao chép email: hoangtuan.dtd@gmail.com",
     copied_link:"Đã sao chép liên kết bài viết",
@@ -1078,7 +1078,7 @@ const T = {
     ey_about:"Executive Summary", ey_feed:"Featured Activity", ey_exp:"Career Timeline", ey_contact:"Let's Connect",
     cover_badge:"PI / T&L FIELD SERVICE", cover_cap:"X37 X-ray commissioning · Dung Quat Brewery",
     loc:"Vietnam", scope:"Product Inspection (MD · CW · X-ray) & Track & Trace (T&L)",
-    cta_email:"Email me", cta_copy:"Copy email", cta_cv:"Print / PDF CV",
+    cta_email:"Email me", cta_copy:"Copy email", cta_cv:"My CV",
     v_all:"View all →", v_more:"View details →",
     copied_email:"Copied email: hoangtuan.dtd@gmail.com",
     copied_link:"Copied direct link to post",
@@ -1338,6 +1338,7 @@ function renderFeed(){
 function render(){
   const d = T[L];
   document.documentElement.lang = L;
+  $("btn-print").href = "cv/Nick_Lai_CV_" + L.toUpperCase() + ".pdf";
   document.querySelectorAll("[data-i]").forEach(el => {
     if (d[el.dataset.i] !== undefined) el.textContent = d[el.dataset.i];
   });
@@ -1410,8 +1411,6 @@ $("btn-reload").addEventListener("click", function(){
   this.classList.add("spinning");
   setTimeout(() => location.reload(), 180);
 });
-
-$("btn-print").addEventListener("click", () => window.print());
 
 $("btn-copy-email").addEventListener("click", async () => {
   try {
