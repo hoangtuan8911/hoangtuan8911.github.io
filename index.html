@@ -154,6 +154,7 @@ button{font-family:inherit}
 .ctrl.spinning svg{animation:spin .55s cubic-bezier(.4,0,.2,1)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ctrl.lang{min-width:44px;letter-spacing:.04em}
+.ctrl.acct{text-decoration:none;max-width:150px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:inline-block;line-height:34px}
 /* Hàng tab trong Home: Giới thiệu, Dự án, Kinh nghiệm, Kỹ năng */
 .subnav{border-top:1px solid var(--line)}
 .subnav .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
@@ -797,6 +798,7 @@ footer{
       <a href="#contact" data-i="n_contact"></a>
     </div>
     <div class="ctrls">
+      <a class="ctrl acct" id="btn-acct" href="dang-nhap/" title="Đăng nhập / Sign in" aria-label="Đăng nhập / Sign in">👤</a>
       <button class="ctrl" id="btn-reload" type="button" title="Tải lại trang / Reload" aria-label="Reload">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
       </button>
@@ -1597,6 +1599,17 @@ render();
 showTab();
 addEventListener("hashchange", showTab);
 }
+</script>
+<!-- Đăng nhập chung (tkb-sso.js ở app.laihoangtuan.com): nút 👤 hiện tên khi đã đăng nhập, mở Cài đặt tài khoản; đếm lượt mở trang CV. -->
+<script src="https://app.laihoangtuan.com/tkb-sso.js"></script>
+<script>
+(function(){
+  var S = window.TKB_SSO, b = document.getElementById("btn-acct");
+  if (!S || !b) return;
+  var u = S.user();
+  if (u) { b.textContent = "👤 " + (u.name || u.email); b.href = "tai-khoan/"; b.title = "Tài khoản / Account"; }
+  S.logVisit("cv");
+})();
 </script>
 </body>
 </html>

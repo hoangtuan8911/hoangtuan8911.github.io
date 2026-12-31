@@ -1,0 +1,50 @@
+/* Trang Đăng nhập và Tài khoản: cùng màu với trang CV (sáng/tối theo nút ở Home). */
+:root{--bg:#090d14;--surface:#101722;--surface-2:#161f2e;--line:rgba(148,163,184,.18);--ink:#f1f5f9;--ink-2:#cbd5e1;--mut:#8392a7;--accent:#3b82f6;--accent-hover:#60a5fa;--ok:#10b981;--bad:#f87171;--bad-soft:rgba(248,113,113,.12);--ok-soft:rgba(16,185,129,.12);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f2f5f9;--surface:#fff;--surface-2:#eef2f7;--line:rgba(15,23,42,.12);--ink:#0f172a;--ink-2:#334155;--mut:#64748b;--accent:#1d4ed8;--accent-hover:#1e40af;--ok:#047857;--bad:#b91c1c;--bad-soft:rgba(185,28,28,.08);--ok-soft:rgba(4,120,87,.08);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 'Be Vietnam Pro',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.hidden{display:none!important}
+.bar{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+.bar b{font-size:16px}
+.bar .sp{flex:1}
+.ctrl{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:17px;display:grid;place-items:center;cursor:pointer}
+.box{max-width:420px;margin:22px auto;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--surface-2);padding:4px;border-radius:12px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mut);font:600 14.5px inherit;padding:9px;border-radius:9px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--surface);color:var(--ink)}
+.form{display:flex;flex-direction:column;gap:12px}
+.form p{margin:0;color:var(--ink-2)}
+label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+input{font:16px inherit;font-family:inherit;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+input:focus{outline:2px solid var(--accent);outline-offset:0}
+.btn{font:600 15px inherit;font-family:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.6;cursor:default}
+.link{border:0;background:none;color:var(--accent);font:500 14px inherit;font-family:inherit;cursor:pointer;padding:4px;align-self:center}
+.oauth{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn.google .g{font-weight:800;color:#4285f4}
+.btn.apple{background:#000;color:#fff;border-color:#000}
+.note{font-size:12.5px;color:var(--mut)!important;background:var(--surface-2);padding:9px 11px;border-radius:10px}
+.msg{min-height:1.4em;margin:14px 0 0;font-size:14px;padding:0}
+.msg.ok{color:var(--ok);background:var(--ok-soft);padding:9px 11px;border-radius:10px}
+.msg.bad{color:var(--bad);background:var(--bad-soft);padding:9px 11px;border-radius:10px}
+.ver{margin:14px 0 0;text-align:center;font-size:12px;color:var(--mut)}
+.ver span{cursor:pointer}
+.sec{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.sec h3{margin:0 0 10px;font-size:15px}
+.who{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.who b{font-size:18px}
+.who small{color:var(--mut)}
+.danger-zone h3{color:var(--bad)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:440px;width:100%;max-height:85vh;overflow:auto}
+.card h2{margin:0 0 10px;font-size:18px}
+.card h3{margin:14px 0 4px;font-size:15px;color:var(--accent)}
+.card p{margin:0;color:var(--ink-2)}
+.card ul{padding-left:18px;color:var(--ink-2)}
+.card .btn{margin-top:16px;width:100%}

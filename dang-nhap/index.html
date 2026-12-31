@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đăng nhập — Nick Lại</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/jpeg" href="../avatar.jpg">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../tk-account.css">
+</head>
+<body>
+<header class="bar">
+  <a class="ctrl" href="../" title="Về Home" aria-label="Về Home">⌂</a>
+  <b>Tài khoản</b>
+  <span class="sp"></span>
+  <button class="ctrl" id="btnHelp" type="button" title="Hướng dẫn" aria-label="Hướng dẫn">?</button>
+  <button class="ctrl" id="btnReload" type="button" title="Tải lại trang" aria-label="Tải lại trang">↻</button>
+</header>
+
+<main class="box">
+  <div class="tabs" id="tabs">
+    <button type="button" data-mode="login" class="on">Đăng nhập</button>
+    <button type="button" data-mode="signup">Đăng ký</button>
+  </div>
+
+  <form id="fLogin" class="form">
+    <label>Email<input id="liEmail" type="email" autocomplete="username" required></label>
+    <label>Mật khẩu<input id="liPw" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Đăng nhập</button>
+    <button class="link" type="button" data-mode="forgot">Quên mật khẩu?</button>
+  </form>
+
+  <div id="signupSoon" class="form hidden"><p class="note">Đăng ký tài khoản mới sắp mở. Anh/chị quay lại sau nhé.</p></div>
+  <form id="fSignup" class="form hidden">
+    <label>Tên hiển thị<input id="suName" type="text" maxlength="60" autocomplete="nickname" required placeholder="Tên hiện sau khi đăng nhập"></label>
+    <label>Email<input id="suEmail" type="email" autocomplete="email" required></label>
+    <label>Mật khẩu (ít nhất 8 ký tự)<input id="suPw" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>Nhập lại mật khẩu<input id="suPw2" type="password" autocomplete="new-password" minlength="8" required></label>
+    <p class="note">Trang lưu email, tên hiển thị và các trang anh/chị đã mở để thống kê. Dữ liệu trong app chỉ tài khoản của anh/chị xem được trong app; chủ trang (admin) vẫn có quyền quản trị máy chủ.</p>
+    <button class="btn primary" type="submit">Tạo tài khoản</button>
+  </form>
+
+  <form id="fForgot" class="form hidden">
+    <p>Nhập email đã đăng ký. Trang gửi link để đặt mật khẩu mới.</p>
+    <label>Email<input id="fgEmail" type="email" autocomplete="email" required></label>
+    <button class="btn primary" type="submit">Gửi link đặt lại</button>
+    <button class="link" type="button" data-mode="login">← Quay lại đăng nhập</button>
+  </form>
+
+  <form id="fReset" class="form hidden">
+    <p>Đặt mật khẩu mới cho tài khoản.</p>
+    <label>Mật khẩu mới (ít nhất 8 ký tự)<input id="rsPw" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>Nhập lại<input id="rsPw2" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button class="btn primary" type="submit">Lưu mật khẩu mới</button>
+  </form>
+
+  <div id="oauth" class="oauth">
+    <div class="or"><span>hoặc</span></div>
+    <button class="btn google" id="btnGoogle" type="button"><span class="g">G</span> Tiếp tục với Google</button>
+    <button class="btn apple" id="btnApple" type="button"><span></span> Tiếp tục với Apple</button>
+  </div>
+
+  <p id="msg" class="msg" role="status"></p>
+  <p class="ver"><span id="ver"></span></p>
+</main>
+
+<div id="helpBox" class="overlay hidden"><div class="card">
+  <h2>Hướng dẫn</h2>
+  <h3>🔑 Đăng nhập</h3>
+  <p>Nhập email và mật khẩu, hoặc bấm <b>Tiếp tục với Google</b> / <b>Apple</b>. Đăng nhập 1 lần là mở được mọi app ở trang Apps, không phải đăng nhập lại.</p>
+  <h3>🆕 Đăng ký</h3>
+  <p>Chọn tab <b>Đăng ký</b>, nhập tên hiển thị, email, mật khẩu. Mở mail và bấm link xác nhận rồi mới đăng nhập được. Tài khoản mới bắt đầu với dữ liệu trống.</p>
+  <h3>❓ Quên mật khẩu</h3>
+  <p>Bấm <b>Quên mật khẩu?</b>, nhập email, mở mail và bấm link. Trang mở lại để anh/chị đặt mật khẩu mới. Tài khoản Google/Apple thì đăng nhập lại bằng Google/Apple.</p>
+  <h3>⚙️ Sau khi đăng nhập</h3>
+  <p>Trang <b>Tài khoản</b> có đổi tên hiển thị, đổi mật khẩu, đăng xuất và xoá tài khoản.</p>
+  <button class="btn primary" id="btnHelpClose" type="button">Đã hiểu</button>
+</div></div>
+
+<div id="newsBox" class="overlay hidden"><div class="card">
+  <h2>Có gì mới</h2>
+  <ul id="newsList"></ul>
+  <button class="btn primary" id="btnNewsClose" type="button">Đóng</button>
+</div></div>
+
+<script src="https://app.laihoangtuan.com/tkb-sso.js"></script>
+<script>
+(function () {
+  "use strict";
+  var VERSION = "1.0.0", UPDATED = "31/12/2026";
+  // Bật khi Nick đã cấu hình trên Supabase: gửi mail (Resend) cho đăng ký, khoá Google, khoá Apple. Xem docs/HUONG-DAN-CAU-HINH.md trong repo TKB_Apps.
+  var READY = { signup: false, google: false, apple: false };
+  var NEWS = [["1.0.0", "Trang đăng nhập chung: đăng nhập, đăng ký có tên hiển thị, quên mật khẩu, Google, Apple."]];
+  var S = window.TKB_SSO;
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+
+  function msg(t, bad) { var m = $("msg"); m.textContent = t || ""; m.className = "msg" + (bad ? " bad" : t ? " ok" : ""); }
+  function busy(form, on) { form.querySelectorAll("button,input").forEach(function (el) { el.disabled = on; }); }
+
+  // Chỉ quay về trang trong laihoangtuan.com (hoặc cùng máy khi chạy thử), không cho chuyển sang trang lạ.
+  function safeNext() {
+    var n = params.get("next");
+    if (!n) return "../";
+    try {
+      var u = new URL(n, location.href);
+      var okHost = u.hostname === "laihoangtuan.com" || /\.laihoangtuan\.com$/.test(u.hostname) || u.origin === location.origin;
+      return okHost && (u.protocol === "https:" || u.origin === location.origin) ? u.href : "../";
+    } catch (e) { return "../"; }
+  }
+  function goNext() { location.replace(safeNext()); }
+
+  function setMode(m) {
+    ["login", "signup", "forgot", "reset"].forEach(function (k) {
+      $("f" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("hidden", k !== m || (k === "signup" && !READY.signup));
+    });
+    $("signupSoon").classList.toggle("hidden", !(m === "signup" && !READY.signup));
+    $("tabs").classList.toggle("hidden", m === "forgot" || m === "reset");
+    $("oauth").classList.toggle("hidden", m === "forgot" || m === "reset" || !(READY.google || READY.apple));
+    document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.mode === m); });
+    msg("");
+  }
+  document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
+
+  $("fLogin").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = this; busy(f, true); msg("Đang đăng nhập…");
+    S.signIn($("liEmail").value, $("liPw").value).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg(r.error, true);
+      goNext();
+    });
+  });
+  $("fSignup").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("suName").value.trim();
+    if (!name) return msg("Nhập tên hiển thị.", true);
+    if ($("suPw").value !== $("suPw2").value) return msg("Hai mật khẩu không giống nhau.", true);
+    var f = this; busy(f, true); msg("Đang tạo tài khoản…");
+    S.signUp($("suEmail").value, $("suPw").value, name).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg(r.error, true);
+      if (!r.needsConfirm) return goNext();
+      f.reset(); setMode("login");
+      msg("Đã tạo tài khoản. Mở mail và bấm link xác nhận, rồi đăng nhập ở đây.");
+    });
+  });
+  $("fForgot").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = this; busy(f, true); msg("Đang gửi…");
+    S.resetPassword($("fgEmail").value).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg(r.error, true);
+      msg("Nếu email này có tài khoản, mail đặt lại mật khẩu đã được gửi. Mở mail và bấm link.");
+    });
+  });
+  $("fReset").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("rsPw").value !== $("rsPw2").value) return msg("Hai mật khẩu không giống nhau.", true);
+    var f = this; busy(f, true); msg("Đang lưu…");
+    S.updatePassword($("rsPw").value).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg(r.error, true);
+      msg("Đã đổi mật khẩu. Đang chuyển trang…");
+      setTimeout(goNext, 1200);
+    }, function () { busy(f, false); msg("Link đã hết hạn. Gửi lại link mới.", true); setMode("forgot"); });
+  });
+  $("btnGoogle").classList.toggle("hidden", !READY.google);
+  $("btnApple").classList.toggle("hidden", !READY.apple);
+  $("oauth").classList.toggle("hidden", !(READY.google || READY.apple));
+  $("btnGoogle").addEventListener("click", function () { S.oauth("google", params.get("next") || ""); });
+  $("btnApple").addEventListener("click", function () { S.oauth("apple", params.get("next") || ""); });
+
+  $("btnReload").addEventListener("click", function () { location.reload(); });
+  $("btnHelp").addEventListener("click", function () { $("helpBox").classList.remove("hidden"); });
+  $("btnHelpClose").addEventListener("click", function () { $("helpBox").classList.add("hidden"); });
+  $("ver").textContent = "v" + VERSION + " · cập nhật " + UPDATED;
+  $("ver").addEventListener("click", function () {
+    $("newsList").innerHTML = NEWS.map(function (n) { return "<li><b>" + n[0] + "</b> " + n[1] + "</li>"; }).join("");
+    $("newsBox").classList.remove("hidden");
+  });
+  $("btnNewsClose").addEventListener("click", function () { $("newsBox").classList.add("hidden"); });
+
+  if (!S) { msg("Không tải được phần đăng nhập. Bấm ↻ để tải lại.", true); return; }
+  // Về từ link mail (xác nhận / đặt lại) hoặc Google, Apple.
+  var back = S.handleRedirect();
+  if (back && back.error) { msg(back.error, true); if (params.get("mode") === "dat-lai") setMode("forgot"); }
+  else if (back && (back.type === "recovery" || params.get("mode") === "dat-lai")) setMode("reset");
+  else if (back) { S.profile().then(goNext, goNext); return; }
+  else if (S.session()) { goNext(); return; }
+  if (params.get("tab") === "dang-ky") setMode("signup");
+  S.logVisit("dang-nhap");
+})();
+</script>
+</body>
+</html>

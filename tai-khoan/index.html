@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cài đặt tài khoản — Nick Lại</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/jpeg" href="../avatar.jpg">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="../tk-account.css">
+</head>
+<body>
+<header class="bar">
+  <a class="ctrl" href="../" title="Về Home" aria-label="Về Home">⌂</a>
+  <b>Cài đặt tài khoản</b>
+  <span class="sp"></span>
+  <button class="ctrl" id="btnHelp" type="button" title="Hướng dẫn" aria-label="Hướng dẫn">?</button>
+  <button class="ctrl" id="btnReload" type="button" title="Tải lại trang" aria-label="Tải lại trang">↻</button>
+</header>
+
+<main class="box">
+  <div class="who"><b id="whoName"></b><small id="whoEmail"></small></div>
+  <p id="adminRow" class="hidden"><a href="https://app.laihoangtuan.com/admin/">📊 Trang Admin</a></p>
+
+  <form id="fName" class="form sec">
+    <h3>Đổi tên hiển thị</h3>
+    <label>Tên hiển thị<input id="nmName" type="text" maxlength="60" required></label>
+    <button class="btn primary" type="submit">Lưu tên</button>
+  </form>
+
+  <form id="fPw" class="form sec">
+    <h3>Đổi mật khẩu</h3>
+    <label>Mật khẩu mới (ít nhất 8 ký tự)<input id="pwNew" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>Nhập lại<input id="pwNew2" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button class="btn primary" type="submit">Lưu mật khẩu</button>
+  </form>
+
+  <div class="form sec">
+    <h3>Đăng xuất</h3>
+    <button class="btn" id="btnLogout" type="button">Đăng xuất khỏi mọi trang</button>
+  </div>
+
+  <form id="fDelete" class="form sec danger-zone">
+    <h3>Xoá tài khoản</h3>
+    <p>Xoá tài khoản và <b>toàn bộ dữ liệu</b> trong mọi app (Thu Chi, Planner, Chi phí công tác, Chờ thu, Theo dõi lương). <b>Không khôi phục được.</b></p>
+    <label>Gõ chữ XOÁ để xác nhận<input id="delWord" type="text" autocomplete="off" required></label>
+    <button class="btn danger" type="submit">Xoá tài khoản vĩnh viễn</button>
+  </form>
+
+  <p id="msg" class="msg" role="status"></p>
+  <p class="ver"><span id="ver"></span></p>
+</main>
+
+<div id="helpBox" class="overlay hidden"><div class="card">
+  <h2>Hướng dẫn</h2>
+  <h3>✏️ Tên hiển thị</h3>
+  <p>Tên hiện ở trang Apps và các app sau khi đăng nhập. Sửa rồi bấm <b>Lưu tên</b>.</p>
+  <h3>🔒 Mật khẩu</h3>
+  <p>Nhập mật khẩu mới 2 lần rồi bấm <b>Lưu mật khẩu</b>. Tài khoản đăng nhập bằng Google/Apple cũng đặt được mật khẩu để đăng nhập bằng email.</p>
+  <h3>🚪 Đăng xuất</h3>
+  <p>Thoát khỏi Home và mọi app trên trình duyệt này.</p>
+  <h3>⚠️ Xoá tài khoản</h3>
+  <p>Xoá hẳn tài khoản và mọi dữ liệu. Phải gõ chữ <b>XOÁ</b> mới xoá được. Không khôi phục được.</p>
+  <button class="btn primary" id="btnHelpClose" type="button">Đã hiểu</button>
+</div></div>
+
+<div id="newsBox" class="overlay hidden"><div class="card">
+  <h2>Có gì mới</h2>
+  <ul id="newsList"></ul>
+  <button class="btn primary" id="btnNewsClose" type="button">Đóng</button>
+</div></div>
+
+<script src="https://app.laihoangtuan.com/tkb-sso.js"></script>
+<script>
+(function () {
+  "use strict";
+  var VERSION = "1.0.0", UPDATED = "31/12/2026";
+  var NEWS = [["1.0.0", "Cài đặt tài khoản: đổi tên hiển thị, đổi mật khẩu, đăng xuất, xoá tài khoản."]];
+  var S = window.TKB_SSO;
+  var $ = function (id) { return document.getElementById(id); };
+  function msg(t, bad) { var m = $("msg"); m.textContent = t || ""; m.className = "msg" + (bad ? " bad" : t ? " ok" : ""); }
+  function busy(form, on) { form.querySelectorAll("button,input").forEach(function (el) { el.disabled = on; }); }
+  function relogin() { location.replace(S.loginUrl(location.href)); }
+  function showUser() { var u = S.user(); if (!u) return; $("whoName").textContent = u.name || "(chưa có tên)"; $("whoEmail").textContent = u.email; $("nmName").value = u.name || ""; }
+
+  $("btnReload").addEventListener("click", function () { location.reload(); });
+  $("btnHelp").addEventListener("click", function () { $("helpBox").classList.remove("hidden"); });
+  $("btnHelpClose").addEventListener("click", function () { $("helpBox").classList.add("hidden"); });
+  $("ver").textContent = "v" + VERSION + " · cập nhật " + UPDATED;
+  $("ver").addEventListener("click", function () {
+    $("newsList").innerHTML = NEWS.map(function (n) { return "<li><b>" + n[0] + "</b> " + n[1] + "</li>"; }).join("");
+    $("newsBox").classList.remove("hidden");
+  });
+  $("btnNewsClose").addEventListener("click", function () { $("newsBox").classList.add("hidden"); });
+
+  if (!S) { msg("Không tải được phần đăng nhập. Bấm ↻ để tải lại.", true); return; }
+  if (!S.requireLogin()) return;
+  showUser();
+  S.profile().then(showUser, function (e) { if (e && e.message === "login") relogin(); });
+  S.isAdmin().then(function (a) { $("adminRow").classList.toggle("hidden", !a); });
+  S.logVisit("tai-khoan");
+
+  $("fName").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = this; busy(f, true);
+    S.saveDisplayName($("nmName").value).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg(r.error, true);
+      showUser(); msg("Đã lưu tên hiển thị.");
+    }, function () { busy(f, false); msg("Không lưu được. Thử lại sau.", true); });
+  });
+  $("fPw").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("pwNew").value !== $("pwNew2").value) return msg("Hai mật khẩu không giống nhau.", true);
+    var f = this; busy(f, true);
+    S.updatePassword($("pwNew").value).then(function (r) {
+      busy(f, false);
+      if (r.error) return msg(r.error, true);
+      f.reset(); msg("Đã đổi mật khẩu.");
+    }, function () { busy(f, false); relogin(); });
+  });
+  $("btnLogout").addEventListener("click", function () {
+    S.logout().then(function () { location.replace("../"); });
+  });
+  $("fDelete").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("delWord").value.trim().toUpperCase() !== "XOÁ" && $("delWord").value.trim().toUpperCase() !== "XOA") return msg("Gõ đúng chữ XOÁ để xác nhận.", true);
+    if (!confirm("Xoá tài khoản và toàn bộ dữ liệu? Không khôi phục được.")) return;
+    var f = this; busy(f, true); msg("Đang xoá…");
+    S.token().then(function (t) {
+      return fetch(S.SB_URL + "/functions/v1/xoa-tai-khoan", { method: "POST", headers: { apikey: S.SB_KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: "{}" });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (d) {
+        busy(f, false);
+        if (!res.ok) return msg(d.error || "Không xoá được. Thử lại sau.", true);
+        S.logout().then(function () { location.replace("../"); });
+      });
+    }, function () { busy(f, false); msg("Không xoá được. Thử lại sau.", true); });
+  });
+})();
+</script>
+</body>
+</html>
