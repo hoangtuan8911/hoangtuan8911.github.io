@@ -81,7 +81,7 @@ try{
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rev{opacity:1!important;transform:none!important}}
 body{
   margin:0;
@@ -154,6 +154,14 @@ button{font-family:inherit}
 .ctrl.spinning svg{animation:spin .55s cubic-bezier(.4,0,.2,1)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .ctrl.lang{min-width:44px;letter-spacing:.04em}
+/* Hàng tab trong Home: Giới thiệu, Dự án, Kinh nghiệm, Kỹ năng */
+.subnav{border-top:1px solid var(--line)}
+.subnav .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.subnav .w::-webkit-scrollbar{display:none}
+.subnav a{color:var(--mut);font-size:13.5px;font-weight:600;padding:10px 2px 9px;border-bottom:2px solid transparent;flex:none;white-space:nowrap}
+.subnav a:hover{color:var(--ink)}
+.subnav a.on{color:var(--ink);border-bottom-color:var(--accent)}
+body[data-tab="contact"] .subnav{display:none}
 
 @media(max-width:860px){
   .topbar .w{flex-wrap:wrap;row-gap:6px;padding-block:8px;min-height:auto}
@@ -771,10 +779,8 @@ footer{
       <span>Nick Lại</span>
     </a>
     <div class="navlinks" id="navlinks">
-      <a href="#home" data-i="n_about"></a>
-      <a href="#projects" data-i="n_projects"></a>
-      <a href="#experience" data-i="n_exp"></a>
-      <a href="#skills" data-i="n_skills"></a>
+      <a href="#home" data-i="n_home"></a>
+      <a href="https://app.laihoangtuan.com/">Apps ↗</a>
       <a href="#contact" data-i="n_contact"></a>
     </div>
     <div class="ctrls">
@@ -783,6 +789,14 @@ footer{
       </button>
       <button class="ctrl" id="btn-theme" type="button" title="Toggle theme" aria-label="Toggle theme"></button>
       <button class="ctrl lang" id="btn-lang" type="button" aria-label="Switch language">VI</button>
+    </div>
+  </div>
+  <div class="subnav" id="subnav">
+    <div class="w">
+      <a href="#home" data-i="n_about"></a>
+      <a href="#projects" data-i="n_projects"></a>
+      <a href="#experience" data-i="n_exp"></a>
+      <a href="#skills" data-i="n_skills"></a>
     </div>
   </div>
 </nav>
@@ -1005,7 +1019,7 @@ footer{
 {
 const T = {
   vi: {
-    n_about:"Giới thiệu", n_projects:"Dự án & Hoạt động", n_exp:"Kinh nghiệm",
+    n_home:"Home", n_about:"Giới thiệu", n_projects:"Dự án & Hoạt động", n_exp:"Kinh nghiệm",
     n_skills:"Kỹ năng", n_certs:"Chứng chỉ", n_langs:"Ngôn ngữ", n_quick:"Liên hệ nhanh", n_contact:"Liên hệ",
     ey_about:"Tóm tắt hồ sơ", ey_feed:"Hoạt động nổi bật", ey_exp:"Hành trình nghề nghiệp", ey_contact:"Kết nối trực tiếp",
     cover_badge:"PI / T&L FIELD SERVICE", cover_cap:"Nghiệm thu máy X-ray X37 · Bia Dung Quất",
@@ -1073,7 +1087,7 @@ const T = {
     footer:"© 2026 Lại Hoàng Tuấn (Nick Lại) · Product Inspection & Track & Trace"
   },
   en: {
-    n_about:"About", n_projects:"Projects & Life", n_exp:"Experience",
+    n_home:"Home", n_about:"About", n_projects:"Projects & Life", n_exp:"Experience",
     n_skills:"Skills", n_certs:"Certifications", n_langs:"Languages", n_quick:"Quick Contact", n_contact:"Contact",
     ey_about:"Executive Summary", ey_feed:"Featured Activity", ey_exp:"Career Timeline", ey_contact:"Let's Connect",
     cover_badge:"PI / T&L FIELD SERVICE", cover_cap:"X37 X-ray commissioning · Dung Quat Brewery",
@@ -1500,13 +1514,17 @@ vw.addEventListener("touchend", e => {
 
 // Tabs: the hash picks one tab; only a menu/link click changes it
 const TABS = ["home","projects","experience","skills","contact"];
-const navLinks = [...document.querySelectorAll(".navlinks a")];
+const navLinks = [...document.querySelectorAll(".navlinks a, .subnav a")];
 function showTab(){
   const h = location.hash.slice(1);
   const post = h.startsWith("post-") ? POSTS.find(p => p.id === h.slice(5)) : null;
   const tab = post ? "projects" : (TABS.includes(h) ? h : "home");
   document.body.dataset.tab = tab;
-  navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + tab));
+  navLinks.forEach(a => {
+    const href = a.getAttribute("href");
+    const top = a.closest(".navlinks") && href === "#home" && tab !== "contact";  // Home sáng ở cả 4 tab con
+    a.classList.toggle("on", href === "#" + tab || !!top);
+  });
   if (!post) { scrollTo({top:0, behavior:"instant"}); return; }
   filter = "all";
   expanded.add(post.id);
