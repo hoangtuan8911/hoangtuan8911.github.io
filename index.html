@@ -162,6 +162,19 @@ button{font-family:inherit}
 .subnav a:hover{color:var(--ink)}
 .subnav a.on{color:var(--ink);border-bottom-color:var(--accent)}
 body[data-tab="contact"] .subnav{display:none}
+/* Nút Apps: xổ danh sách app (danh sách ở mảng APPS trong script) */
+.apps-btn{color:var(--mut);font:600 13.5px/1.68 var(--font-body);padding:7px 12px;border-radius:999px;flex:none;border:0;background:none;cursor:pointer}
+.apps-btn:hover,.apps-btn[aria-expanded="true"]{color:var(--ink);background:var(--surface-2)}
+@media(max-width:860px){.apps-btn{padding:6px 10px;font-size:13px}}
+.apps-menu{position:fixed;z-index:60;width:330px;max-width:calc(100vw - 20px);background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:8px;box-shadow:var(--shadow)}
+.apps-menu[hidden]{display:none}
+.apps-menu h4{margin:4px 8px 6px;font:600 11px/1 var(--font-num);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.apps-menu .app-it{display:flex;align-items:center;gap:11px;padding:7px 8px;border-radius:11px;color:var(--ink)}
+.apps-menu .app-it:hover{background:var(--surface-2);color:var(--ink)}
+.apps-menu .sq{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}
+.apps-menu b{display:block;font-size:13.5px;line-height:1.25}
+.apps-menu small{display:block;font-size:11.5px;color:var(--mut);line-height:1.3}
+.apps-menu .all{display:block;margin:6px 4px 2px;padding:9px;border-top:1px solid var(--line);text-align:center;font-size:13px;font-weight:600}
 
 @media(max-width:860px){
   .topbar .w{flex-wrap:wrap;row-gap:6px;padding-block:8px;min-height:auto}
@@ -780,7 +793,7 @@ footer{
     </a>
     <div class="navlinks" id="navlinks">
       <a href="#home" data-i="n_home"></a>
-      <a href="https://app.laihoangtuan.com/">Apps ↗</a>
+      <button type="button" class="apps-btn" id="btn-apps" aria-haspopup="true" aria-expanded="false">Apps ▾</button>
       <a href="#contact" data-i="n_contact"></a>
     </div>
     <div class="ctrls">
@@ -791,6 +804,7 @@ footer{
       <button class="ctrl lang" id="btn-lang" type="button" aria-label="Switch language">VI</button>
     </div>
   </div>
+  <div class="apps-menu" id="apps-menu" hidden></div>
   <div class="subnav" id="subnav">
     <div class="w">
       <a href="#home" data-i="n_about"></a>
@@ -1019,7 +1033,7 @@ footer{
 {
 const T = {
   vi: {
-    n_home:"Home", n_about:"Giới thiệu", n_projects:"Dự án & Hoạt động", n_exp:"Kinh nghiệm",
+    n_home:"Home", apps_title:"Ứng dụng", apps_all:"Mở trang tất cả app →", n_about:"Giới thiệu", n_projects:"Dự án & Hoạt động", n_exp:"Kinh nghiệm",
     n_skills:"Kỹ năng", n_certs:"Chứng chỉ", n_langs:"Ngôn ngữ", n_quick:"Liên hệ nhanh", n_contact:"Liên hệ",
     ey_about:"Tóm tắt hồ sơ", ey_feed:"Hoạt động nổi bật", ey_exp:"Hành trình nghề nghiệp", ey_contact:"Kết nối trực tiếp",
     cover_badge:"PI / T&L FIELD SERVICE", cover_cap:"Nghiệm thu máy X-ray X37 · Bia Dung Quất",
@@ -1087,7 +1101,7 @@ const T = {
     footer:"© 2026 Lại Hoàng Tuấn (Nick Lại) · Product Inspection & Track & Trace"
   },
   en: {
-    n_home:"Home", n_about:"About", n_projects:"Projects & Life", n_exp:"Experience",
+    n_home:"Home", apps_title:"Apps", apps_all:"Open all apps →", n_about:"About", n_projects:"Projects & Life", n_exp:"Experience",
     n_skills:"Skills", n_certs:"Certifications", n_langs:"Languages", n_quick:"Quick Contact", n_contact:"Contact",
     ey_about:"Executive Summary", ey_feed:"Featured Activity", ey_exp:"Career Timeline", ey_contact:"Let's Connect",
     cover_badge:"PI / T&L FIELD SERVICE", cover_cap:"X37 X-ray commissioning · Dung Quat Brewery",
@@ -1356,6 +1370,7 @@ function render(){
   document.querySelectorAll("[data-i]").forEach(el => {
     if (d[el.dataset.i] !== undefined) el.textContent = d[el.dataset.i];
   });
+  renderApps();
   const Y = new Date().getFullYear() - 2014;
   $("yrs").textContent = Y + "+";
   $("tagline").textContent = d.tag.replace("{Y}", Y);
@@ -1511,6 +1526,37 @@ vw.addEventListener("touchend", e => {
   const dx = e.changedTouches[0].clientX - touchX;
   if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
 });
+
+// Apps menu. Có nhiều app thì chỉ giữ vài app ở đây, các app khác vẫn có trong trang tất cả app.
+const APPS_URL = "https://app.laihoangtuan.com/";
+const APPS = [
+  {ic:"📊", n:"Theo dõi lương", vi:"Lương, thuế, quyết toán", en:"Salary, tax, annual settlement", p:"theo-doi-luong/", c:["#1d4ed8","#4a7bea"]},
+  {ic:"👛", n:"Thu Chi Gia Đình", vi:"Thu chi hằng tháng", en:"Monthly income and spending", p:"thu-chi/", c:["#c2410c","#ea7a3b"]},
+  {ic:"📅", n:"Planner", vi:"Việc theo ngày, ngày nghỉ", en:"Daily tasks, days off", p:"planner/", c:["#6d28d9","#8f55e6"]},
+  {ic:"🧳", n:"Chi phí công tác", vi:"Chi phí chuyến đi", en:"Business trip costs", p:"chi-phi-cong-tac/", c:["#15803d","#3fa363"]},
+  {ic:"💰", n:"Các khoản chờ thu", vi:"Theo dõi khoản cần thu", en:"Money to collect", p:"cho-thu/", c:["#115e59","#2f8f88"]},
+  {ic:"🔐", n:"Lưu mật khẩu", vi:"Kho mật khẩu mã hóa", en:"Encrypted password vault", p:"luu-mat-khau/", c:["#3730a3","#5b51c9"]}
+];
+function renderApps(){
+  const d = T[L];
+  $("apps-menu").innerHTML = `<h4>${esc(d.apps_title)}</h4>` + APPS.map(a =>
+    `<a class="app-it" href="${APPS_URL + a.p}"><span class="sq" style="background:linear-gradient(135deg,${a.c[0]},${a.c[1]})">${a.ic}</span><span><b>${esc(a.n)}</b><small>${esc(L === "vi" ? a.vi : a.en)}</small></span></a>`
+  ).join("") + `<a class="all" href="${APPS_URL}">${esc(d.apps_all)}</a>`;
+}
+function toggleApps(open){
+  const btn = $("btn-apps"), menu = $("apps-menu");
+  open = open ?? menu.hidden;
+  menu.hidden = !open;
+  btn.setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  const r = btn.getBoundingClientRect(), w = menu.offsetWidth;
+  menu.style.top = (r.bottom + 8) + "px";
+  menu.style.left = Math.max(10, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 10)) + "px";
+}
+$("btn-apps").addEventListener("click", e => { e.stopPropagation(); toggleApps(); });
+document.addEventListener("click", e => { if (!$("apps-menu").hidden && !e.target.closest("#apps-menu")) toggleApps(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") toggleApps(false); });
+addEventListener("resize", () => toggleApps(false));
 
 // Tabs: the hash picks one tab; only a menu/link click changes it
 const TABS = ["home","projects","experience","skills","contact"];
