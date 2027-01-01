@@ -14,9 +14,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nick Lại — laihoangtuan.com">
 <meta property="og:description" content="Hồ sơ, ứng dụng tự làm, dự án và liên hệ của Lại Hoàng Tuấn (Nick Lại).">
-<meta property="og:image" content="https://laihoangtuan.com/home/about.jpg">
+<meta property="og:site_name" content="laihoangtuan.com">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://laihoangtuan.com/home/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lại Hoàng Tuấn (Nick Lại) — laihoangtuan.com">
 <meta property="og:url" content="https://laihoangtuan.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nick Lại — laihoangtuan.com">
+<meta name="twitter:description" content="Hồ sơ, ứng dụng tự làm, dự án và liên hệ của Lại Hoàng Tuấn (Nick Lại).">
+<meta name="twitter:image" content="https://laihoangtuan.com/home/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,8 +49,10 @@ body{background:var(--bg);color:var(--ink);font:400 15px/1.45 "Be Vietnam Pro",s
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 4px 12px;gap:8px}
-.brand{font-weight:800;font-size:14px;letter-spacing:.2px}
-.ctrls{display:flex;gap:6px;align-items:center}
+.brand{font-weight:800;font-size:14px;letter-spacing:.2px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctrls{display:flex;gap:6px;align-items:center;flex:none}
+#btn-acct{max-width:140px;display:inline-block;line-height:32px;text-align:left}
+@media (max-width:420px){.ctrls{gap:5px}.ctrl{padding:0 9px}#btn-acct{max-width:100px}}
 .ctrl{border:1px solid var(--chip-line);background:var(--chip);color:var(--ink);border-radius:999px;height:34px;min-width:34px;padding:0 11px;font:600 13px/32px inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 .ctrl:hover{border-color:var(--mut)}
 .intro{display:flex;align-items:center;padding:6px 4px 16px}
@@ -70,7 +80,20 @@ a{color:inherit;text-decoration:none}
 .chips{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
 .chips a{font-size:12.5px;font-weight:700;background:rgba(0,0,0,.13);padding:5px 10px;border-radius:999px}
 .chips a:hover{background:rgba(0,0,0,.22)}
+.latest{display:flex;margin-top:10px;border-radius:20px;overflow:hidden;background:var(--proj);position:relative;transition:transform .15s ease}
+.latest:hover{transform:translateY(-2px)}
+.latest[hidden]{display:none}
+.latest .li{width:42%;min-height:140px;background-size:cover;background-position:center;flex:none}
+.latest .lt{padding:14px 40px 14px 14px;min-width:0}
+.latest .tag{margin-bottom:8px}
+.latest .cat{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.latest h2{font-size:16px;font-weight:800;line-height:1.3;margin-top:3px}
+.latest .when{font-size:12.5px;color:var(--mut);margin-top:6px}
+@media (max-width:560px){.latest{flex-direction:column}.latest .li{width:100%;min-height:170px}}
+@media (min-width:820px){.latest{margin-top:14px;border-radius:24px}.latest .li{width:34%;min-height:180px}.latest .lt{padding:22px 48px 22px 22px}.latest h2{font-size:21px}}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+footer summary{cursor:pointer;display:inline;text-decoration:underline}
+footer ul{list-style:none;margin-top:8px;line-height:1.7}
 @media (min-width:820px){
   .wrap{padding-left:24px;padding-right:24px}
   .intro{padding:18px 4px 26px}
@@ -130,18 +153,34 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
     </div>
   </main>
 
-  <footer>© 2027 Lại Hoàng Tuấn · v1.0.1 (01/01/2027)</footer>
+  <a class="latest" id="latest" hidden href="https://cv.laihoangtuan.com/#projects">
+    <div class="li" id="latest-img"></div>
+    <div class="lt"><span class="tag" data-i="latest_tag"></span><span class="cat" id="latest-cat"></span><h2 id="latest-t"></h2><p class="when" id="latest-when"></p></div>
+    <span class="go">↗</span>
+  </a>
+
+  <footer>© 2027 Lại Hoàng Tuấn · v1.1.0 (01/01/2027) ·
+    <details style="display:inline"><summary data-i="news"></summary>
+      <ul>
+        <li>1.1.0: ô "Mới nhất" tự hiện bài mới nhất trong CV; ảnh xem trước khi gửi link; sửa thanh trên cùng bị cắt trên điện thoại.</li>
+        <li>1.0.1: số năm kinh nghiệm tự tính như trang CV.</li>
+        <li>1.0.0: trang chủ mới (About me, Apps, Life, Dự án, Liên hệ).</li>
+      </ul>
+    </details>
+  </footer>
 </div>
 
 <script>
 var T = {
   vi: { hello:"Xin chào, tôi là Nick", sub:"Lại Hoàng Tuấn · Service Team Leader",
         about_t:"{Y}+ năm dịch vụ kỹ thuật", about_d:"Hồ sơ, kinh nghiệm, kỹ năng, chứng chỉ",
-        apps_d:"Công cụ tôi tự làm", life_d:"Du lịch, team, gia đình", proj_t:"Dự án", contact_t:"Liên hệ",
+        apps_d:"Công cụ tôi tự làm", life_d:"Du lịch, team, gia đình", proj_t:"Dự án", contact_t:"Liên hệ", latest_tag:"MỚI NHẤT", news:"Có gì mới",
+        cats:{field:"Dự án hiện trường", tool:"Công cụ nội bộ", team:"Hoạt động team"},
         login:"Đăng nhập", lang_btn:"EN" },
   en: { hello:"Hi, I'm Nick", sub:"Lại Hoàng Tuấn · Service Team Leader",
         about_t:"{Y}+ years in technical service", about_d:"Profile, experience, skills, certificates",
-        apps_d:"Tools I built myself", life_d:"Travel, team, family", proj_t:"Projects", contact_t:"Contact",
+        apps_d:"Tools I built myself", life_d:"Travel, team, family", proj_t:"Projects", contact_t:"Contact", latest_tag:"LATEST", news:"What's new",
+        cats:{field:"Field project", tool:"Internal tool", team:"Team & Life"},
         login:"Sign in", lang_btn:"VI" }
 };
 var L = "vi";
@@ -151,6 +190,20 @@ function render(){
   document.documentElement.lang = L;
   document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = d[el.dataset.i].replace("{Y}", new Date().getFullYear() - 2014); });
   document.getElementById("btn-lang").textContent = d.lang_btn;
+  renderLatest();
+}
+// Ô "Mới nhất": bài đầu tiên trong posts.js của trang CV (cv.laihoangtuan.com/posts.js).
+function renderLatest(){
+  var P = window.CV_POSTS, box = document.getElementById("latest");
+  if (!P || !P.length) { box.hidden = true; return; }
+  var p = P[0], t = p[L] || p.vi, d = T[L];
+  var img = (p.m || []).filter(function(f){ return !/\.mp4$/i.test(f); })[0];
+  document.getElementById("latest-img").style.backgroundImage = img ? "url('https://cv.laihoangtuan.com/" + p.d + "/" + img + "')" : "";
+  document.getElementById("latest-cat").textContent = d.cats[p.cat] || "";
+  document.getElementById("latest-t").textContent = t.t;
+  document.getElementById("latest-when").textContent = t.when;
+  box.href = "https://cv.laihoangtuan.com/#post-" + encodeURIComponent(p.id);
+  box.hidden = false;
 }
 document.getElementById("btn-lang").addEventListener("click", function(){
   L = L === "vi" ? "en" : "vi";
@@ -171,6 +224,8 @@ document.getElementById("btn-theme").addEventListener("click", function(){
 render();
 paintTheme();
 </script>
+<!-- Danh sách bài của trang CV, cho ô "Mới nhất". -->
+<script src="https://cv.laihoangtuan.com/posts.js" onload="renderLatest()"></script>
 <!-- Đăng nhập chung (tkb-sso.js ở app.laihoangtuan.com): nút 👤 hiện tên khi đã đăng nhập; đếm lượt mở trang chủ. -->
 <script src="https://app.laihoangtuan.com/tkb-sso.js"></script>
 <script>
@@ -178,7 +233,7 @@ paintTheme();
   var S = window.TKB_SSO, b = document.getElementById("btn-acct");
   if (!S || !b) return;
   var u = S.user();
-  if (u) { b.textContent = "👤 " + (u.name || u.email); b.href = "tai-khoan/"; b.title = "Tài khoản / Account"; }
+  if (u) { var nm = u.name || u.email || ""; if (nm.indexOf("@") > 0) nm = nm.split("@")[0]; b.textContent = "👤 " + nm; b.href = "tai-khoan/"; b.title = "Tài khoản / Account"; }
   S.logVisit("home");
 })();
 </script>
