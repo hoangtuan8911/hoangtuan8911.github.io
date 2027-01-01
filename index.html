@@ -51,8 +51,8 @@ a{color:inherit;text-decoration:none}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 4px 12px;gap:8px}
 .brand{font-weight:800;font-size:14px;letter-spacing:.2px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctrls{display:flex;gap:6px;align-items:center;flex:none}
-#btn-acct{max-width:140px;display:inline-block;line-height:32px;text-align:left}
-@media (max-width:420px){.ctrls{gap:5px}.ctrl{padding:0 9px}#btn-acct{max-width:100px}}
+@media (max-width:640px){.brand{display:none}.topbar{justify-content:flex-end}}
+@media (max-width:420px){.ctrls{gap:5px}.ctrl{padding:0 9px}}
 .ctrl{border:1px solid var(--chip-line);background:var(--chip);color:var(--ink);border-radius:999px;height:34px;min-width:34px;padding:0 11px;font:600 13px/32px inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 .ctrl:hover{border-color:var(--mut)}
 .intro{display:flex;align-items:center;padding:6px 4px 16px}
@@ -159,9 +159,10 @@ footer ul{list-style:none;margin-top:8px;line-height:1.7}
     <span class="go">↗</span>
   </a>
 
-  <footer>© 2027 Lại Hoàng Tuấn · v1.1.0 (01/01/2027) ·
+  <footer>© 2027 Lại Hoàng Tuấn · v1.1.1 (01/01/2027) ·
     <details style="display:inline"><summary data-i="news"></summary>
       <ul>
+        <li>1.1.1: điện thoại ẩn chữ tên miền góc trái; nút đăng nhập chỉ còn biểu tượng 👤.</li>
         <li>1.1.0: ô "Mới nhất" tự hiện bài mới nhất trong CV; ảnh xem trước khi gửi link; sửa thanh trên cùng bị cắt trên điện thoại.</li>
         <li>1.0.1: số năm kinh nghiệm tự tính như trang CV.</li>
         <li>1.0.0: trang chủ mới (About me, Apps, Life, Dự án, Liên hệ).</li>
@@ -233,7 +234,7 @@ paintTheme();
   var S = window.TKB_SSO, b = document.getElementById("btn-acct");
   if (!S || !b) return;
   var u = S.user();
-  if (u) { var nm = u.name || u.email || ""; if (nm.indexOf("@") > 0) nm = nm.split("@")[0]; b.textContent = "👤 " + nm; b.href = "tai-khoan/"; b.title = "Tài khoản / Account"; }
+  if (u) { b.href = "tai-khoan/"; b.title = "Tài khoản / Account: " + (u.name || u.email || ""); }
   S.logVisit("home");
 })();
 </script>
