@@ -107,7 +107,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
 
   <main class="grid">
     <a class="t photo about" href="https://cv.laihoangtuan.com/">
-      <div class="ov"><span class="tag">ABOUT ME</span><h2 data-i="about_t">12+ năm dịch vụ kỹ thuật</h2><p data-i="about_d">Hồ sơ, kinh nghiệm, kỹ năng, chứng chỉ</p></div>
+      <div class="ov"><span class="tag">ABOUT ME</span><h2 data-i="about_t">13+ năm dịch vụ kỹ thuật</h2><p data-i="about_d">Hồ sơ, kinh nghiệm, kỹ năng, chứng chỉ</p></div>
       <span class="go">↗</span>
     </a>
     <a class="t apps" href="https://app.laihoangtuan.com/">
@@ -130,17 +130,17 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
     </div>
   </main>
 
-  <footer>© 2027 Lại Hoàng Tuấn · v1.0.0 (01/01/2027)</footer>
+  <footer>© 2027 Lại Hoàng Tuấn · v1.0.1 (01/01/2027)</footer>
 </div>
 
 <script>
 var T = {
   vi: { hello:"Xin chào, tôi là Nick", sub:"Lại Hoàng Tuấn · Service Team Leader",
-        about_t:"12+ năm dịch vụ kỹ thuật", about_d:"Hồ sơ, kinh nghiệm, kỹ năng, chứng chỉ",
+        about_t:"{Y}+ năm dịch vụ kỹ thuật", about_d:"Hồ sơ, kinh nghiệm, kỹ năng, chứng chỉ",
         apps_d:"Công cụ tôi tự làm", life_d:"Du lịch, team, gia đình", proj_t:"Dự án", contact_t:"Liên hệ",
         login:"Đăng nhập", lang_btn:"EN" },
   en: { hello:"Hi, I'm Nick", sub:"Lại Hoàng Tuấn · Service Team Leader",
-        about_t:"12+ years in technical service", about_d:"Profile, experience, skills, certificates",
+        about_t:"{Y}+ years in technical service", about_d:"Profile, experience, skills, certificates",
         apps_d:"Tools I built myself", life_d:"Travel, team, family", proj_t:"Projects", contact_t:"Contact",
         login:"Sign in", lang_btn:"VI" }
 };
@@ -149,7 +149,7 @@ try { L = localStorage.getItem("lang") === "en" ? "en" : "vi"; } catch(e){}
 function render(){
   var d = T[L];
   document.documentElement.lang = L;
-  document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = d[el.dataset.i]; });
+  document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = d[el.dataset.i].replace("{Y}", new Date().getFullYear() - 2014); });
   document.getElementById("btn-lang").textContent = d.lang_btn;
 }
 document.getElementById("btn-lang").addEventListener("click", function(){
