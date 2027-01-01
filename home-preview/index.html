@@ -52,7 +52,7 @@ a{color:inherit;text-decoration:none}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 4px 12px;gap:8px}
 .brand{font-weight:800;font-size:14px;letter-spacing:.2px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctrls{display:flex;gap:6px;align-items:center;flex:none}
-#btn-acct{max-width:140px}
+#btn-acct{max-width:140px;display:inline-block;line-height:32px;text-align:left}
 @media (max-width:420px){.ctrls{gap:5px}.ctrl{padding:0 9px}#btn-acct{max-width:100px}}
 .ctrl{border:1px solid var(--chip-line);background:var(--chip);color:var(--ink);border-radius:999px;height:34px;min-width:34px;padding:0 11px;font:600 13px/32px inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 .ctrl:hover{border-color:var(--mut)}
@@ -234,7 +234,7 @@ paintTheme();
   var S = window.TKB_SSO, b = document.getElementById("btn-acct");
   if (!S || !b) return;
   var u = S.user();
-  if (u) { b.textContent = "👤 " + (u.name || u.email); b.href = "../tai-khoan/"; b.title = "Tài khoản / Account"; }
+  if (u) { var nm = u.name || u.email || ""; if (nm.indexOf("@") > 0) nm = nm.split("@")[0]; b.textContent = "👤 " + nm; b.href = "../tai-khoan/"; b.title = "Tài khoản / Account"; }
   
 })();
 </script>
