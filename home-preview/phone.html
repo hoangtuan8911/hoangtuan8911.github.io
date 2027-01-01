@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Thử khổ điện thoại</title>
+<style>body{margin:0;background:#333;display:flex;gap:16px;padding:16px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}</style></head>
+<body>
+<iframe id="a" src="./" width="375" height="812"></iframe>
+<iframe id="b" src="./?long=1" width="375" height="812"></iframe>
+<script>
+document.getElementById("b").addEventListener("load", function(){
+  var d = this.contentDocument, btn = d.getElementById("btn-acct");
+  if (btn) btn.textContent = "👤 hoangtuan.dtd@gmail.com";
+});
+</script>
+</body></html>
