@@ -129,7 +129,7 @@ footer ul{list-style:none;margin-top:8px;line-height:1.7}
   </section>
 
   <main class="grid">
-    <a class="t photo about" href="https://cv.laihoangtuan.com/">
+    <a class="t photo about" href="https://me.laihoangtuan.com/">
       <div class="ov"><span class="tag">ABOUT ME</span><h2 data-i="about_t">13+ năm dịch vụ kỹ thuật</h2><p data-i="about_d">Hồ sơ, kinh nghiệm, kỹ năng, chứng chỉ</p></div>
       <span class="go">↗</span>
     </a>
@@ -137,10 +137,10 @@ footer ul{list-style:none;margin-top:8px;line-height:1.7}
       <h2>Apps</h2><p data-i="apps_d">Công cụ tôi tự làm</p><span class="go">↗</span>
       <div class="mini"><span title="Planner">📅</span><span title="Thu Chi">💰</span><span title="Chi phí công tác">🧳</span><span title="Chờ thu">⏳</span><span title="Theo dõi lương">💼</span><span>＋</span></div>
     </a>
-    <a class="t photo life" href="https://cv.laihoangtuan.com/#post-phuquoc-2026">
+    <a class="t photo life" href="https://me.laihoangtuan.com/#post-phuquoc-2026">
       <div class="ov"><h2>Life</h2><p data-i="life_d">Du lịch, team, gia đình</p></div><span class="go">↗</span>
     </a>
-    <a class="t proj" href="https://cv.laihoangtuan.com/#projects">
+    <a class="t proj" href="https://me.laihoangtuan.com/#projects">
       <h2 data-i="proj_t">Dự án</h2><div class="num">4</div><p>X37 · X35 ETO · DHL TLD870 · Dashboard</p><span class="go">↗</span>
     </a>
     <div class="t contact">
@@ -153,15 +153,16 @@ footer ul{list-style:none;margin-top:8px;line-height:1.7}
     </div>
   </main>
 
-  <a class="latest" id="latest" hidden href="https://cv.laihoangtuan.com/#projects">
+  <a class="latest" id="latest" hidden href="https://me.laihoangtuan.com/#projects">
     <div class="li" id="latest-img"></div>
     <div class="lt"><span class="tag" data-i="latest_tag"></span><span class="cat" id="latest-cat"></span><h2 id="latest-t"></h2><p class="when" id="latest-when"></p></div>
     <span class="go">↗</span>
   </a>
 
-  <footer>© 2027 Lại Hoàng Tuấn · v1.1.1 (01/01/2027) ·
+  <footer>© 2027 Lại Hoàng Tuấn · v1.1.2 (01/01/2027) ·
     <details style="display:inline"><summary data-i="news"></summary>
       <ul>
+        <li>1.1.2: hồ sơ (About me, Life, Dự án, Mới nhất) chuyển sang me.laihoangtuan.com.</li>
         <li>1.1.1: điện thoại ẩn chữ tên miền góc trái; nút đăng nhập chỉ còn biểu tượng 👤.</li>
         <li>1.1.0: ô "Mới nhất" tự hiện bài mới nhất trong CV; ảnh xem trước khi gửi link; sửa thanh trên cùng bị cắt trên điện thoại.</li>
         <li>1.0.1: số năm kinh nghiệm tự tính như trang CV.</li>
@@ -193,17 +194,17 @@ function render(){
   document.getElementById("btn-lang").textContent = d.lang_btn;
   renderLatest();
 }
-// Ô "Mới nhất": bài đầu tiên trong posts.js của trang CV (cv.laihoangtuan.com/posts.js).
+// Ô "Mới nhất": bài đầu tiên trong posts.js của trang CV (me.laihoangtuan.com/posts.js).
 function renderLatest(){
   var P = window.CV_POSTS, box = document.getElementById("latest");
   if (!P || !P.length) { box.hidden = true; return; }
   var p = P[0], t = p[L] || p.vi, d = T[L];
   var img = (p.m || []).filter(function(f){ return !/\.mp4$/i.test(f); })[0];
-  document.getElementById("latest-img").style.backgroundImage = img ? "url('https://cv.laihoangtuan.com/" + p.d + "/" + img + "')" : "";
+  document.getElementById("latest-img").style.backgroundImage = img ? "url('https://me.laihoangtuan.com/" + p.d + "/" + img + "')" : "";
   document.getElementById("latest-cat").textContent = d.cats[p.cat] || "";
   document.getElementById("latest-t").textContent = t.t;
   document.getElementById("latest-when").textContent = t.when;
-  box.href = "https://cv.laihoangtuan.com/#post-" + encodeURIComponent(p.id);
+  box.href = "https://me.laihoangtuan.com/#post-" + encodeURIComponent(p.id);
   box.hidden = false;
 }
 document.getElementById("btn-lang").addEventListener("click", function(){
@@ -226,7 +227,7 @@ render();
 paintTheme();
 </script>
 <!-- Danh sách bài của trang CV, cho ô "Mới nhất". -->
-<script src="https://cv.laihoangtuan.com/posts.js" onload="renderLatest()"></script>
+<script src="https://me.laihoangtuan.com/posts.js" onload="renderLatest()"></script>
 <!-- Đăng nhập chung (tkb-sso.js ở app.laihoangtuan.com): nút 👤 mở trang tài khoản khi đã đăng nhập; đếm lượt mở trang chủ. -->
 <script src="https://app.laihoangtuan.com/tkb-sso.js"></script>
 <script>
