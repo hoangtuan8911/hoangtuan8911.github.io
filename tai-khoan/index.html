@@ -15,7 +15,6 @@
   <b>Cài đặt tài khoản</b>
   <span class="sp"></span>
   <button class="ctrl" id="btnHelp" type="button" title="Hướng dẫn" aria-label="Hướng dẫn">?</button>
-  <button class="ctrl" id="btnReload" type="button" title="Tải lại trang" aria-label="Tải lại trang">↻</button>
 </header>
 
 <main class="box">
@@ -74,8 +73,8 @@
 <script>
 (function () {
   "use strict";
-  var VERSION = "1.0.0", UPDATED = "31/12/2026";
-  var NEWS = [["1.0.0", "Cài đặt tài khoản: đổi tên hiển thị, đổi mật khẩu, đăng xuất, xoá tài khoản."]];
+  var VERSION = "1.0.1", UPDATED = "02/01/2027";
+  var NEWS = [["1.0.1", "Kéo xuống ở đầu trang để tải lại (khi mở từ bookmark màn hình chính), bỏ nút ↻."], ["1.0.0", "Cài đặt tài khoản: đổi tên hiển thị, đổi mật khẩu, đăng xuất, xoá tài khoản."]];
   var S = window.TKB_SSO;
   var $ = function (id) { return document.getElementById(id); };
   function msg(t, bad) { var m = $("msg"); m.textContent = t || ""; m.className = "msg" + (bad ? " bad" : t ? " ok" : ""); }
@@ -83,7 +82,6 @@
   function relogin() { location.replace(S.loginUrl(location.href)); }
   function showUser() { var u = S.user(); if (!u) return; $("whoName").textContent = u.name || "(chưa có tên)"; $("whoEmail").textContent = u.email; $("nmName").value = u.name || ""; }
 
-  $("btnReload").addEventListener("click", function () { location.reload(); });
   $("btnHelp").addEventListener("click", function () { $("helpBox").classList.remove("hidden"); });
   $("btnHelpClose").addEventListener("click", function () { $("helpBox").classList.add("hidden"); });
   $("ver").textContent = "v" + VERSION + " · cập nhật " + UPDATED;
@@ -93,7 +91,7 @@
   });
   $("btnNewsClose").addEventListener("click", function () { $("newsBox").classList.add("hidden"); });
 
-  if (!S) { msg("Không tải được phần đăng nhập. Bấm ↻ để tải lại.", true); return; }
+  if (!S) { msg("Không tải được phần đăng nhập. Tải lại trang để thử lại.", true); return; }
   if (!S.requireLogin()) return;
   showUser();
   S.profile().then(showUser, function (e) { if (e && e.message === "login") relogin(); });
@@ -136,6 +134,45 @@
         S.logout().then(function () { location.replace("../"); });
       });
     }, function () { busy(f, false); msg("Không xoá được. Thử lại sau.", true); });
+  });
+})();
+</script>
+<script>
+// Kéo xuống để tải lại: chỉ khi mở từ bookmark màn hình chính (Safari thường đã có sẵn).
+(function(){
+  if (!(navigator.standalone || matchMedia("(display-mode: standalone)").matches)) return;
+  var LIMIT = 70, y0 = null, x0 = 0, d = 0;
+  var tip = document.createElement("div");
+  tip.textContent = "↻";
+  tip.style.cssText = "position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 70px);z-index:9999;width:38px;height:38px;margin-left:-19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 20px/1 system-ui,sans-serif;background:#334155;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .15s";
+  document.body.appendChild(tip);
+  // Chỉ bắt đầu khi trang (và khung cuộn chứa chỗ chạm) đang ở đầu, không chạm trong hộp nổi, không đang gõ.
+  function atTop(el) {
+    if (scrollY > 0) return false;
+    var a = document.activeElement;
+    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return false;
+    for (; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
+      if (el.scrollTop > 0 || getComputedStyle(el).position === "fixed") return false;
+    }
+    return true;
+  }
+  addEventListener("touchstart", function(e){
+    d = 0;
+    y0 = (e.touches.length === 1 && atTop(e.target)) ? e.touches[0].clientY : null;
+    if (y0 !== null) x0 = e.touches[0].clientX;
+  }, {passive:true});
+  addEventListener("touchmove", function(e){
+    if (y0 === null) return;
+    d = e.touches[0].clientY - y0;
+    if (Math.abs(e.touches[0].clientX - x0) > Math.max(d, 0)) { y0 = null; tip.style.opacity = 0; return; }
+    tip.style.opacity = d > 10 ? Math.min(d / LIMIT, 1) : 0;
+    tip.style.transform = "rotate(" + Math.max(d, 0) * 3 + "deg)";
+    tip.style.background = d >= LIMIT ? "#2563eb" : "#334155";
+  }, {passive:true});
+  addEventListener("touchend", function(){
+    if (y0 !== null && d >= LIMIT) { location.reload(); }
+    else tip.style.opacity = 0;
+    y0 = null;
   });
 })();
 </script>
